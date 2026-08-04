@@ -204,6 +204,7 @@ const PADRAO = {
     {texto:"Montou o som do meu carro e ficou melhor do que eu esperava. Acabamento impecável.",quem:"Cliente · Socorro"},
     {texto:"Atendimento rápido no WhatsApp e preço justo. Já virei cliente fixo.",quem:"Cliente · Sergipe"}
   ],
+  imagens:{hero:"",som:"",logo:""},
   instagramPosts:[]
 };
 
@@ -283,6 +284,26 @@ function campoFoto(obj, chave, redesenhar){
   return box;
 }
 
+/* bloco de foto grande, com legenda e botão de remover */
+function blocoFoto(titulo, dica, obj, chave, redesenhar){
+  const box = el("div",{class:"campo"});
+  box.appendChild(el("label",{},titulo));
+  const linha = el("div",{class:"item comfoto"});
+  linha.style.gridTemplateColumns = "160px 1fr";
+  linha.style.alignItems = "center";
+  linha.appendChild(campoFoto(obj,chave,redesenhar));
+  const lado = el("div");
+  lado.appendChild(el("p",{class:"dica",style:"margin:0 0 12px"},dica));
+  if(obj[chave]){
+    const rm = el("button",{class:"btn btn-ghost btn-sm"},"Remover foto");
+    rm.onclick = ()=>{ obj[chave] = ""; redesenhar(); peso(); };
+    lado.appendChild(rm);
+  }
+  linha.appendChild(lado);
+  box.appendChild(linha);
+  return box;
+}
+
 /* lista simples de textos (horários, links do instagram) */
 function listaSimples(lista, rotulo, ph, redesenhar){
   const box = el("div");
@@ -355,6 +376,16 @@ textos: { icone:"✎", nome:"Textos do site", render(){
   m.append(campo("Primeiro parágrafo", D.textos,"sobreP1",{area:true}));
   m.append(campo("Segundo parágrafo", D.textos,"sobreP2",{area:true}));
   m.append(campo("Frase do rodapé", D.textos,"rodapeFrase",{area:true}));
+}},
+
+fotos: { icone:"🖼", nome:"Fotos do site", render(){
+  const m = $("#painel");
+  const r = ()=> abrir("fotos");
+  m.append(cabecalho("Fotos do site","As imagens grandes que aparecem fora do catálogo."));
+  m.append(el("div",{class:"aviso"},"Clique no quadrado para escolher a foto. Ela é reduzida sozinha — pode mandar direto da galeria do celular."));
+  m.append(blocoFoto("Foto do topo da página","Aparece ao lado do título principal. Fica melhor em pé (retrato), tipo foto de story.", D.imagens,"hero", r));
+  m.append(blocoFoto("Foto da seção de som automotivo","Uma instalação pronta, som montado no carro. Fica melhor deitada (paisagem).", D.imagens,"som", r));
+  m.append(blocoFoto("Logo da loja","Só troque se a marca mudar. Deixando vazio, o site usa a logo original.", D.imagens,"logo", r));
 }},
 
 categorias: { icone:"▦", nome:"Categorias", render(){
@@ -445,8 +476,27 @@ depoimentos: { icone:"★", nome:"Depoimentos", render(){
 instagram: { icone:"◫", nome:"Instagram", render(){
   const m = $("#painel");
   m.append(cabecalho("Fotos do Instagram","Os quadradinhos da seção do Instagram no site."));
-  m.append(el("div",{class:"aviso"},"No app do Instagram, abra a publicação, toque em <b>•••</b> e escolha <b>Copiar link</b>. Cole o link aqui embaixo. A foto aparece no site direto do Instagram — se você apagar o post, ele some do site também."));
-  m.append(listaSimples(D.instagramPosts,"publicação","https://www.instagram.com/p/...",()=>abrir("instagram")));
+  const r = ()=> abrir("instagram");
+  m.append(el("div",{class:"aviso"},"Duas formas de preencher cada quadrado:<br><b>1.</b> Escolher uma foto do celular.<br><b>2.</b> Colar o link do post (no Instagram: abra a publicação, toque em <b>•••</b> e <b>Copiar link</b>) — aí a imagem vem direto do Instagram e some do site se você apagar o post.<br>Se preencher os dois, vale a foto."));
+  D.instagramPosts = (D.instagramPosts||[]).map(x => typeof x === "string" ? {link:x} : (x||{}));
+  D.instagramPosts.forEach((it,i)=>{
+    const box = el("div",{class:"item comfoto"});
+    box.style.gridTemplateColumns = "120px 1fr";
+    box.append(campoFoto(it,"img",r));
+    const dir = el("div");
+    dir.append(acoes(D.instagramPosts,i,r,"Publicação"));
+    dir.append(campo("Link da publicação (opcional se já tiver foto)",it,"link",{ph:"https://www.instagram.com/p/..."}));
+    if(it.img){
+      const rm = el("button",{class:"btn btn-ghost btn-sm"},"Remover foto");
+      rm.onclick = ()=>{ it.img = ""; r(); peso(); };
+      dir.append(rm);
+    }
+    box.append(dir);
+    m.append(box);
+  });
+  const add = el("button",{class:"btn btn-gold btn-sm"},"+ Adicionar publicação");
+  add.onclick = ()=>{ D.instagramPosts.push({link:"",img:""}); r(); };
+  m.append(add);
 }},
 
 ajuda: { icone:"?", nome:"Como usar", render(){

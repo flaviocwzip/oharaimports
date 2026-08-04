@@ -1,18 +1,15 @@
 [build]
   publish = "."
-  command = ""
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# /painel abre o painel.html
 [[redirects]]
   from = "/painel"
   to = "/painel.html"
   status = 200
 
-# painel fora do Google
 [[headers]]
   for = "/painel.html"
   [headers.values]

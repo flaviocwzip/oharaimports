@@ -1,9 +1,11 @@
 // Recebe o conteúdo do painel e grava no armazenamento do site.
-// A senha fica na variável de ambiente SENHA_PAINEL (Netlify > Site configuration > Environment variables).
+// Senha na variável de ambiente SENHA_PAINEL (Netlify > Site configuration > Environment variables).
 import { getStore } from "@netlify/blobs";
 
 export default async (req) => {
-  if (req.method !== "POST") return new Response("Método não permitido", { status: 405 });
+  if (req.method !== "POST") {
+    return new Response("Método não permitido — a função está funcionando.", { status: 405 });
+  }
 
   const esperada = process.env.SENHA_PAINEL;
   if (!esperada) return new Response("SENHA_PAINEL não configurada", { status: 500 });
@@ -14,8 +16,15 @@ export default async (req) => {
   catch { return new Response("JSON inválido", { status: 400 }); }
   if (!dados || typeof dados !== "object") return new Response("JSON inválido", { status: 400 });
 
-  const store = getStore("ohara");
-  await store.setJSON("dados", dados);
+  // modo teste: confere tudo mas não grava
+  if (dados.__teste === true) return Response.json({ ok: true, teste: true });
+
+  try {
+    const store = getStore("ohara");
+    await store.setJSON("dados", dados);
+  } catch (e) {
+    return new Response("Falha ao gravar: " + e.message, { status: 500 });
+  }
   return Response.json({ ok: true, salvoEm: new Date().toISOString() });
 };
 

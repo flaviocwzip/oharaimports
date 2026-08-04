@@ -135,5 +135,10 @@
       "quem": "Cliente · Sergipe"
     }
   ],
-  "instagramPosts": []
+  "instagramPosts": [],
+  "imagens": {
+    "hero": "",
+    "som": "",
+    "logo": ""
+  }
 }
