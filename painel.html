@@ -29,7 +29,11 @@ h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:
 .gate-box img{width:96px;height:96px;border-radius:14px;border:1px solid var(--line);margin:0 auto 26px}
 .gate-box h1{font-size:22px;letter-spacing:.24em;margin-bottom:6px}
 .gate-box p{color:var(--mute);font-size:14px;margin:0 0 26px}
-.gate-box input{width:100%;text-align:center;letter-spacing:.4em;font-size:18px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;margin-bottom:14px}
+.senha-campo{position:relative;margin-bottom:14px}
+.gate-box input{width:100%;text-align:center;font-size:17px;padding:15px 82px 15px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff}
+.gate-box input::placeholder{letter-spacing:.04em;color:#5E5A54}
+#verSenha{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:8px 12px;border-radius:8px;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line)}
+#verSenha:hover{border-color:var(--gold)}
 #gateMsg{color:var(--bad);font-size:13px;height:18px;margin:10px 0 0}
 
 /* ---------- estrutura ---------- */
@@ -109,7 +113,11 @@ textarea{resize:vertical;min-height:92px;line-height:1.55}
     <img src="data:image/jpeg;base64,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" alt="Ohara Imports">
     <h1>PAINEL</h1>
     <p>Área restrita da Ohara Imports</p>
-    <input type="password" id="pin" placeholder="• • • •" inputmode="numeric" autocomplete="off">
+    <div class="senha-campo">
+      <input type="password" id="pin" placeholder="Digite a senha" autocomplete="current-password"
+             autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button type="button" id="verSenha" aria-label="Mostrar senha">Mostrar</button>
+    </div>
     <button class="btn btn-gold" style="width:100%" id="entrar">Entrar</button>
     <p id="gateMsg"></p>
   </div>
@@ -460,6 +468,32 @@ ajuda: { icone:"?", nome:"Como usar", render(){
       Para retomar um trabalho antigo, clique em <b>Abrir arquivo</b> e escolha o <code>dados.json</code> que já está no site.
     </p>
   `));
+  const diag = el("div",{class:"aviso"},"<b>Está baixando arquivo em vez de salvar sozinho?</b><br>Clique abaixo para descobrir o motivo.");
+  const btn = el("button",{class:"btn btn-ghost btn-sm"},"Testar conexão com o site");
+  const saida = el("p",{class:"dica",style:"margin-top:12px;font-size:13.5px;line-height:1.6"});
+  btn.onclick = async ()=>{
+    saida.innerHTML = "Testando...";
+    const linhas = [];
+    try{
+      const g = await fetch("/api/salvar",{method:"GET"});
+      linhas.push(g.status === 405
+        ? "✅ A parte que salva existe no site."
+        : "❌ A parte que salva não foi publicada (erro " + g.status + "). Quem cuida do site precisa publicar a pasta netlify/functions.");
+      if(g.status === 405){
+        const t = await fetch("/api/salvar",{
+          method:"POST", headers:{"content-type":"application/json","x-senha":SENHA},
+          body: JSON.stringify({__teste:true})
+        });
+        if(t.ok) linhas.push("✅ Senha conferida. Salvar deve funcionar normalmente.");
+        else if(t.status === 401) linhas.push("❌ A senha do painel é diferente da senha cadastrada no site.");
+        else if(t.status === 500) linhas.push("❌ Falta cadastrar a senha no painel do Netlify (variável SENHA_PAINEL).");
+        else linhas.push("❌ Erro " + t.status + " ao testar a senha.");
+      }
+    }catch(e){ linhas.push("❌ Não consegui falar com o site. Sem internet ou site fora do ar."); }
+    saida.innerHTML = linhas.join("<br>");
+  };
+  diag.append(document.createElement("br"), btn, saida);
+  m.append(diag);
 }}
 };
 
@@ -501,12 +535,15 @@ $("#salvar").onclick = async ()=>{
       headers:{"content-type":"application/json","x-senha":SENHA},
       body: JSON.stringify(D)
     });
-    if(r.ok) toast("Pronto! O site já está atualizado.");
-    else if(r.status === 401) toast("Senha do site não confere. Avise quem cuida do site.");
-    else throw new Error(r.status);
+    if(r.ok){ toast("Pronto! O site já está atualizado."); return; }
+    baixar();
+    if(r.status === 404) toast("Baixei o arquivo. O site ainda não tem a parte que salva sozinho.");
+    else if(r.status === 401) toast("Baixei o arquivo. A senha do painel não confere com a do site.");
+    else if(r.status === 413) toast("Baixei o arquivo. O conteúdo ficou grande demais — apague ou troque alguma foto.");
+    else toast("Baixei o arquivo. O site respondeu erro " + r.status + " (veja a aba Como usar).");
   }catch(err){
     baixar();
-    toast("Sem conexão com o site — baixei o arquivo dados.json como backup");
+    toast("Baixei o arquivo. Não consegui falar com o site — confira a internet.");
   }finally{ btn.textContent = antes; btn.disabled = false; }
 };
 $("#importar").onchange = (e)=>{
@@ -525,7 +562,15 @@ $("#importar").onchange = (e)=>{
 function entrar(){
   if($("#pin").value !== SENHA){
     $("#gateMsg").textContent = "Senha incorreta.";
-    $("#pin").value = ""; $("#pin").focus();
+    $("#pin").value = ""; const olho = $("#verSenha");
+olho.onclick = ()=>{
+  const campo = $("#pin");
+  const oculto = campo.type === "password";
+  campo.type = oculto ? "text" : "password";
+  olho.textContent = oculto ? "Ocultar" : "Mostrar";
+  campo.focus();
+};
+if(!matchMedia("(pointer: coarse)").matches) $("#pin").focus();
     return;
   }
   $("#gate").remove();
