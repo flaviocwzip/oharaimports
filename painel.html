@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Ohara Imports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08080A;--graphite:#121215;--card:#17171B;--line:#2A2620;
+  --gold:#E0B24C;--gold-hi:#F9DC8C;--gold-deep:#8A6224;--mute:#9A948B;
+  --metal:linear-gradient(175deg,#F9DC8C 0%,#E0B24C 38%,#9A7130 52%,#F0CE79 78%,#E0B24C 100%);
+  --ok:#4ADE80;--bad:#F87171;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font-family:"Archivo",system-ui,sans-serif;font-size:15px;line-height:1.6}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;letter-spacing:.02em;margin:0}
+.mono{font-family:"Space Mono",monospace}
+
+/* ---------- trava ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-box{width:min(360px,100%);text-align:center}
+.gate-box img{width:96px;height:96px;border-radius:14px;border:1px solid var(--line);margin:0 auto 26px}
+.gate-box h1{font-size:22px;letter-spacing:.24em;margin-bottom:6px}
+.gate-box p{color:var(--mute);font-size:14px;margin:0 0 26px}
+.gate-box input{width:100%;text-align:center;letter-spacing:.4em;font-size:18px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;margin-bottom:14px}
+#gateMsg{color:var(--bad);font-size:13px;height:18px;margin:10px 0 0}
+
+/* ---------- estrutura ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(8,8,10,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.top .brand img{width:36px;height:36px;border-radius:8px;border:1px solid var(--line)}
+.top .brand b{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:.28em;font-size:15px}
+.top .brand span{display:block;font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:224px 1fr;gap:0;min-height:calc(100vh - 62px)}
+aside{border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto}
+aside button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border-radius:10px;color:#C9C4BC;font-size:14.5px;margin-bottom:4px}
+aside button:hover{background:#141418;color:#fff}
+aside button.on{background:rgba(224,178,76,.12);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(224,178,76,.28)}
+main{padding:30px 34px 90px;max-width:900px}
+.head{margin-bottom:26px}
+.head h2{font-size:28px;margin-bottom:6px}
+.head p{color:var(--mute);margin:0;font-size:14.5px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:.25s;white-space:nowrap;text-decoration:none;color:inherit}
+.btn-gold{background:var(--metal);color:#150F02}
+.btn-gold:hover{box-shadow:0 8px 26px rgba(224,178,76,.3);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:#E9E5DE}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:8px 14px;font-size:11.5px}
+
+/* ---------- campos ---------- */
+.campo{margin-bottom:20px}
+.campo label{display:block;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.campo .dica{font-size:12.5px;color:#6E6961;margin:6px 0 0}
+input[type=text],textarea,select{width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;transition:.2s}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--gold-deep);background:#1B1B20}
+textarea{resize:vertical;min-height:92px;line-height:1.55}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ---------- itens de lista ---------- */
+.item{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,var(--card),#101013);padding:18px;margin-bottom:14px;display:grid;gap:14px}
+.item.comfoto{grid-template-columns:120px 1fr}
+.item-topo{display:flex;align-items:center;gap:8px;margin-bottom:-4px}
+.item-topo .n{font-family:"Space Mono",monospace;font-size:11px;color:var(--gold-deep);margin-right:auto;letter-spacing:.16em}
+.icon-btn{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mute)}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.icon-btn.del:hover{border-color:var(--bad);color:var(--bad)}
+.foto{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line);background:#0E0E11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;position:relative;cursor:pointer;text-align:center;padding:8px}
+.foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.foto span{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:#6E6961;text-transform:uppercase;z-index:2}
+.foto .troca{position:absolute;inset:0;background:rgba(0,0,0,.62);color:var(--gold);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;z-index:3;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.foto:hover .troca{opacity:1}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;color:#D8D3CB;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.vazio{border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mute);font-size:14px}
+
+/* ---------- avisos ---------- */
+.aviso{border-left:2px solid var(--gold);background:rgba(224,178,76,.06);padding:14px 18px;border-radius:0 10px 10px 0;font-size:14px;color:#D8D3CB;margin-bottom:24px}
+.aviso b{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--card);border:1px solid var(--gold);color:var(--gold);padding:13px 24px;border-radius:999px;font-size:13.5px;z-index:60;transition:transform .35s ease;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#toast.on{transform:translate(-50%,0)}
+.tamanho{font-family:"Space Mono",monospace;font-size:11px;color:#6E6961;letter-spacing:.1em}
+.ajuda ol{padding-left:20px;color:#D8D3CB}
+.ajuda li{margin-bottom:12px}
+.ajuda code{font-family:"Space Mono",monospace;background:#1B1B20;padding:2px 7px;border-radius:5px;color:var(--gold);font-size:13px}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:12px}
+  aside button{width:auto;white-space:nowrap;margin:0}
+  main{padding:24px 18px 80px}
+  .linha,.item.comfoto{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TRAVA DE ACESSO ================= -->
+<div id="gate">
+  <div class="gate-box">
+    <img src="data:image/jpeg;base64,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" alt="Ohara Imports">
+    <h1>PAINEL</h1>
+    <p>Área restrita da Ohara Imports</p>
+    <input type="password" id="pin" placeholder="• • • •" inputmode="numeric" autocomplete="off">
+    <button class="btn btn-gold" style="width:100%" id="entrar">Entrar</button>
+    <p id="gateMsg"></p>
+  </div>
+</div>
+
+<!-- ================= PAINEL ================= -->
+<div class="top" id="topo" hidden>
+  <div class="brand">
+    <img src="data:image/jpeg;base64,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" alt="">
+    <div><b>OHARA</b><span>painel de conteúdo</span></div>
+  </div>
+  <span class="tamanho" id="peso"></span>
+  <label class="btn btn-ghost btn-sm">Abrir arquivo<input type="file" id="importar" accept=".json" hidden></label>
+  <a class="btn btn-ghost btn-sm" href="ohara-imports.html" target="_blank">Ver site</a>
+  <button class="btn btn-ghost btn-sm" id="baixar">Backup</button>
+  <button class="btn btn-gold btn-sm" id="salvar">Salvar alterações</button>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <aside id="menu"></aside>
+  <main id="painel"></main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   SENHA DO PAINEL — troque aqui.
+   Atenção: isso só evita curiosos. Quem entende de navegador
+   consegue ver o código. Não guarde nada sigiloso nesta página.
+   ============================================================ */
+const SENHA = "ohara2026";
+
+/* ---------- conteúdo padrão (igual ao do site) ---------- */
+const PADRAO = {
+  contato:{
+    whatsapp:"5579996350126", telefone:"(79) 99635-0126",
+    mensagemPadrao:"Olá! Vi o site da Ohara Imports e quero saber mais.",
+    instagram:"https://www.instagram.com/oharaimports/", handle:"@oharaimports",
+    local:"Nossa Senhora do Socorro, SE",
+    horarios:["Segunda a sexta · 09h às 18h","Sábado · 09h às 13h","Domingo · fechado"]
+  },
+  textos:{
+    heroTitulo:"Importados com atitude.", heroDestaque:"Som que se sente.",
+    heroSub:"Peças importadas escolhidas uma a uma e montagem de som automotivo feita sob medida. Você fala com a gente no WhatsApp e sai com o pedido resolvido.",
+    catsTitulo:"Quatro frentes, um atendimento só",
+    catsSub:"Do look completo ao subwoofer instalado. Se não estiver no catálogo, a gente procura pra você.",
+    somTitulo:"Montagem de som automotivo",
+    somTexto:"Cada carro é um projeto. A gente conversa sobre o que você quer ouvir, dimensiona os componentes, monta e instala com acabamento — sem gambiarra e sem fio aparente.",
+    catalogoTitulo:"Uma amostra do que tem na loja",
+    catalogoSub:"O estoque gira rápido. Chame no WhatsApp para confirmar tamanho, cor e disponibilidade.",
+    sobreCitacao:"Trazer coisa boa de fora e entregar um som que arrepia — é isso que a Ohara faz.",
+    sobreP1:"A Ohara Imports nasceu do gosto por produto bom: roupa original, eletrônico que funciona, acessório que dura. Com o tempo, o som automotivo virou a especialidade da casa — o tipo de trabalho que exige projeto, paciência e acabamento.",
+    sobreP2:"Atendimento próximo, sem intermediário: quem responde no WhatsApp é quem separa o produto e monta o som.",
+    rodapeFrase:"Importados selecionados e montagem de som automotivo sob medida."
+  },
+  categorias:[
+    {nome:"Moda",titulo:"Moda importada",descricao:"Roupas e peças originais, numeração conferida antes de enviar.",icone:"roupa",destaque:false},
+    {nome:"Eletrônicos",titulo:"Eletrônicos e gadgets",descricao:"Fones, smartwatches e acessórios de tecnologia do dia a dia.",icone:"eletronico",destaque:false},
+    {nome:"Acessórios",titulo:"Acessórios",descricao:"Relógios, óculos e detalhes que fecham o visual.",icone:"acessorio",destaque:false},
+    {nome:"Som Automotivo",titulo:"Som automotivo",descricao:"Projeto, montagem e instalação com acabamento no seu carro.",icone:"som",destaque:true}
+  ],
+  somItens:[
+    {rotulo:"Projeto",texto:"Dimensionamento de módulo, alto-falantes e caixa"},
+    {rotulo:"Montagem",texto:"Cabeamento, isolamento e acabamento interno"},
+    {rotulo:"Orçamento",texto:"Sob consulta, conforme o carro e o objetivo"}
+  ],
+  produtos:[
+    {nome:"Camiseta importada",categoria:"Moda"},
+    {nome:"Conjunto masculino",categoria:"Moda"},
+    {nome:"Tênis importado",categoria:"Moda"},
+    {nome:"Fone bluetooth",categoria:"Eletrônicos"},
+    {nome:"Smartwatch",categoria:"Eletrônicos"},
+    {nome:"Relógio masculino",categoria:"Acessórios"},
+    {nome:"Óculos de sol",categoria:"Acessórios"},
+    {nome:"Módulo amplificador",categoria:"Som Automotivo"},
+    {nome:"Alto-falante 6x9",categoria:"Som Automotivo"},
+    {nome:"Subwoofer com caixa",categoria:"Som Automotivo"},
+    {nome:"Kit de instalação",categoria:"Som Automotivo"},
+    {nome:"Boné importado",categoria:"Moda"}
+  ],
+  depoimentos:[
+    {texto:"Comprei duas peças e chegou tudo certinho, do jeito que combinamos.",quem:"Cliente · Aracaju"},
+    {texto:"Montou o som do meu carro e ficou melhor do que eu esperava. Acabamento impecável.",quem:"Cliente · Socorro"},
+    {texto:"Atendimento rápido no WhatsApp e preço justo. Já virei cliente fixo.",quem:"Cliente · Sergipe"}
+  ],
+  instagramPosts:[]
+};
+
+const ICONES = {roupa:"Roupa",eletronico:"Eletrônico",acessorio:"Relógio",som:"Som automotivo",caixa:"Caixa",estrela:"Estrela"};
+
+let D = JSON.parse(JSON.stringify(PADRAO));
+const $ = (s,r=document)=>r.querySelector(s);
+
+/* ---------- utilidades ---------- */
+const toast = (msg)=>{
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("on"), 2600);
+};
+const peso = ()=>{
+  const kb = new Blob([JSON.stringify(D)]).size/1024;
+  $("#peso").textContent = (kb>1024 ? (kb/1024).toFixed(1)+" MB" : Math.round(kb)+" KB");
+};
+const el = (tag, attrs={}, html="")=>{
+  const n = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=> k==="class" ? n.className=v : n.setAttribute(k,v));
+  if(html) n.innerHTML = html;
+  return n;
+};
+
+/* campo de texto ligado ao objeto */
+function campo(rotulo, obj, chave, {area=false, dica="", ph=""}={}){
+  const box = el("div",{class:"campo"});
+  box.appendChild(el("label",{},rotulo));
+  const inp = area ? el("textarea") : el("input",{type:"text"});
+  inp.value = obj[chave] ?? ""; if(ph) inp.placeholder = ph;
+  inp.oninput = ()=>{ obj[chave] = inp.value; peso(); };
+  box.appendChild(inp);
+  if(dica) box.appendChild(el("p",{class:"dica"},dica));
+  return box;
+}
+
+/* barra de ações de um item da lista */
+function acoes(lista, i, redesenhar, rotulo){
+  const topo = el("div",{class:"item-topo"});
+  topo.appendChild(el("span",{class:"n"}, `${rotulo} ${i+1}`));
+  const mk=(txt,titulo,fn,cls="")=>{ const b=el("button",{class:"icon-btn "+cls,title:titulo},txt); b.onclick=fn; return b; };
+  topo.appendChild(mk("↑","Subir",()=>{ if(i>0){[lista[i-1],lista[i]]=[lista[i],lista[i-1]];redesenhar();} }));
+  topo.appendChild(mk("↓","Descer",()=>{ if(i<lista.length-1){[lista[i+1],lista[i]]=[lista[i],lista[i+1]];redesenhar();} }));
+  topo.appendChild(mk("✕","Excluir",()=>{ if(confirm("Excluir este item?")){ lista.splice(i,1); redesenhar(); toast("Item excluído"); } },"del"));
+  return topo;
+}
+
+/* upload de foto com redução automática */
+function campoFoto(obj, chave, redesenhar){
+  const box = el("div",{class:"foto"});
+  if(obj[chave]){
+    box.appendChild(el("img",{src:obj[chave],alt:""}));
+    box.appendChild(el("div",{class:"troca"},"Trocar foto"));
+  } else {
+    box.appendChild(el("span",{},"Adicionar<br>foto"));
+  }
+  const inp = el("input",{type:"file",accept:"image/*",hidden:"hidden"});
+  box.appendChild(inp);
+  box.onclick = ()=> inp.click();
+  inp.onchange = ()=>{
+    const f = inp.files[0]; if(!f) return;
+    const fr = new FileReader();
+    fr.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const max = 1000;
+        const esc = Math.min(1, max/Math.max(img.width,img.height));
+        const c = el("canvas"); c.width = Math.round(img.width*esc); c.height = Math.round(img.height*esc);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        obj[chave] = c.toDataURL("image/jpeg",0.82);
+        redesenhar(); peso(); toast("Foto adicionada");
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  return box;
+}
+
+/* lista simples de textos (horários, links do instagram) */
+function listaSimples(lista, rotulo, ph, redesenhar){
+  const box = el("div");
+  lista.forEach((v,i)=>{
+    const linha = el("div",{class:"item"});
+    linha.style.gridTemplateColumns = "1fr auto";
+    linha.style.alignItems = "center";
+    const inp = el("input",{type:"text",placeholder:ph});
+    inp.value = v; inp.oninput = ()=>{ lista[i] = inp.value; peso(); };
+    const del = el("button",{class:"icon-btn del",title:"Excluir"},"✕");
+    del.onclick = ()=>{ lista.splice(i,1); redesenhar(); };
+    linha.append(inp, del);
+    box.appendChild(linha);
+  });
+  const add = el("button",{class:"btn btn-ghost btn-sm"},"+ Adicionar "+rotulo);
+  add.onclick = ()=>{ lista.push(""); redesenhar(); };
+  box.appendChild(add);
+  return box;
+}
+
+/* ============================================================
+   ABAS
+   ============================================================ */
+const ABAS = {
+
+contato: { icone:"📞", nome:"Contato e links", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Contato e links","Número do WhatsApp, Instagram, endereço e horários. Vale para todos os botões do site."));
+  m.append(el("div",{class:"aviso"},"<b>WhatsApp:</b> escreva só números, com 55 na frente e o DDD. Ex.: <b>5579996350126</b>"));
+  m.append(campo("Número do WhatsApp (só números)", D.contato,"whatsapp",{ph:"5579996350126"}));
+  m.append(campo("Telefone como aparece no site", D.contato,"telefone",{ph:"(79) 99635-0126"}));
+  m.append(campo("Mensagem que abre no WhatsApp", D.contato,"mensagemPadrao",{area:true}));
+  const l = el("div",{class:"linha"});
+  l.append(campo("Link do Instagram", D.contato,"instagram"), campo("@ do Instagram", D.contato,"handle"));
+  m.append(l);
+  m.append(campo("Cidade / localização", D.contato,"local"));
+  m.append(el("div",{class:"campo"},"<label>Horários de atendimento</label>"));
+  m.append(listaSimples(D.contato.horarios,"horário","Ex.: Sábado · 09h às 13h",()=>abrir("contato")));
+}},
+
+textos: { icone:"✎", nome:"Textos do site", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Textos do site","As frases que aparecem em cada seção. Pode escrever do seu jeito."));
+  m.append(el("div",{class:"aviso"},"<b>Topo da página</b>"));
+  m.append(campo("Primeira linha do título", D.textos,"heroTitulo"));
+  m.append(campo("Segunda linha (aparece em dourado)", D.textos,"heroDestaque"));
+  m.append(campo("Texto abaixo do título", D.textos,"heroSub",{area:true}));
+  m.append(el("div",{class:"aviso"},"<b>Seção de categorias</b>"));
+  m.append(campo("Título", D.textos,"catsTitulo"));
+  m.append(campo("Subtítulo", D.textos,"catsSub",{area:true}));
+  m.append(el("div",{class:"aviso"},"<b>Seção de som automotivo</b>"));
+  m.append(campo("Título", D.textos,"somTitulo"));
+  m.append(campo("Texto", D.textos,"somTexto",{area:true}));
+  m.append(el("div",{class:"campo"},"<label>Itens listados na seção de som</label>"));
+  D.somItens.forEach((it,i)=>{
+    const c = el("div",{class:"item"});
+    c.append(acoes(D.somItens,i,()=>abrir("textos"),"Item"));
+    const l = el("div",{class:"linha"});
+    l.append(campo("Etiqueta",it,"rotulo",{ph:"Projeto"}), campo("Descrição",it,"texto"));
+    c.append(l); m.append(c);
+  });
+  const addS = el("button",{class:"btn btn-ghost btn-sm"},"+ Adicionar item");
+  addS.onclick = ()=>{ D.somItens.push({rotulo:"",texto:""}); abrir("textos"); };
+  m.append(addS);
+  m.append(el("div",{class:"aviso",style:"margin-top:26px"},"<b>Seção do catálogo</b>"));
+  m.append(campo("Título", D.textos,"catalogoTitulo"));
+  m.append(campo("Subtítulo", D.textos,"catalogoSub",{area:true}));
+  m.append(el("div",{class:"aviso"},"<b>Sobre a loja</b>"));
+  m.append(campo("Frase de destaque", D.textos,"sobreCitacao",{area:true}));
+  m.append(campo("Primeiro parágrafo", D.textos,"sobreP1",{area:true}));
+  m.append(campo("Segundo parágrafo", D.textos,"sobreP2",{area:true}));
+  m.append(campo("Frase do rodapé", D.textos,"rodapeFrase",{area:true}));
+}},
+
+categorias: { icone:"▦", nome:"Categorias", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Categorias","Aparecem nos cartões da página inicial e nos filtros do catálogo."));
+  m.append(el("div",{class:"aviso"},"O <b>nome curto</b> é o que aparece no filtro do catálogo. Se você mudar aqui, lembre de escolher a categoria de novo nos produtos."));
+  D.categorias.forEach((c,i)=>{
+    const box = el("div",{class:"item"});
+    box.append(acoes(D.categorias,i,()=>abrir("categorias"),"Categoria"));
+    const l = el("div",{class:"linha"});
+    l.append(campo("Nome curto (filtro)",c,"nome",{ph:"Moda"}), campo("Título do cartão",c,"titulo",{ph:"Moda importada"}));
+    box.append(l);
+    box.append(campo("Descrição de uma linha",c,"descricao"));
+    const l2 = el("div",{class:"linha"});
+    const cIco = el("div",{class:"campo"},"<label>Ícone</label>");
+    const sel = el("select");
+    Object.entries(ICONES).forEach(([k,v])=>{
+      const o = el("option",{value:k},v); if(c.icone===k) o.selected = true; sel.appendChild(o);
+    });
+    sel.onchange = ()=> c.icone = sel.value;
+    cIco.appendChild(sel);
+    const cDest = el("div",{class:"campo"},"<label>Destaque</label>");
+    const lab = el("label",{class:"check"});
+    const chk = el("input",{type:"checkbox"}); chk.checked = !!c.destaque;
+    chk.onchange = ()=> c.destaque = chk.checked;
+    lab.append(chk, document.createTextNode("Marcar como carro-chefe"));
+    cDest.appendChild(lab);
+    l2.append(cIco,cDest); box.append(l2);
+    m.append(box);
+  });
+  const add = el("button",{class:"btn btn-ghost btn-sm"},"+ Adicionar categoria");
+  add.onclick = ()=>{ D.categorias.push({nome:"Nova",titulo:"Nova categoria",descricao:"",icone:"caixa",destaque:false}); abrir("categorias"); };
+  m.append(add);
+}},
+
+catalogo: { icone:"🛍", nome:"Catálogo", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Catálogo de produtos","Cada produto vira um cartão com botão de pedido no WhatsApp."));
+  m.append(el("div",{class:"aviso"},"Clique no quadrado cinza para escolher a foto do celular. A imagem é reduzida sozinha para o site não ficar pesado."));
+  D.produtos.forEach((p,i)=>{
+    const box = el("div",{class:"item comfoto"});
+    box.style.gridTemplateColumns = "120px 1fr";
+    box.append(campoFoto(p,"img",()=>abrir("catalogo")));
+    const dir = el("div");
+    dir.append(acoes(D.produtos,i,()=>abrir("catalogo"),"Produto"));
+    dir.append(campo("Nome do produto",p,"nome"));
+    const l = el("div",{class:"linha"});
+    const cSel = el("div",{class:"campo"},"<label>Categoria</label>");
+    const sel = el("select");
+    D.categorias.forEach(c=>{
+      const o = el("option",{value:c.nome},c.nome); if(p.categoria===c.nome) o.selected = true; sel.appendChild(o);
+    });
+    sel.onchange = ()=> p.categoria = sel.value;
+    cSel.appendChild(sel);
+    l.append(cSel, campo("Preço (opcional)",p,"preco",{ph:"R$ 149,90"}));
+    dir.append(l);
+    if(p.img){
+      const rm = el("button",{class:"btn btn-ghost btn-sm"},"Remover foto");
+      rm.onclick = ()=>{ delete p.img; abrir("catalogo"); peso(); };
+      dir.append(rm);
+    }
+    box.append(dir);
+    m.append(box);
+  });
+  const add = el("button",{class:"btn btn-gold btn-sm"},"+ Adicionar produto");
+  add.onclick = ()=>{
+    D.produtos.unshift({nome:"Novo produto",categoria:(D.categorias[0]||{}).nome||"Moda"});
+    abrir("catalogo"); scrollTo({top:0,behavior:"smooth"});
+  };
+  m.append(add);
+}},
+
+depoimentos: { icone:"★", nome:"Depoimentos", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Depoimentos","O que os clientes falaram. Peça autorização antes de publicar o nome."));
+  D.depoimentos.forEach((d,i)=>{
+    const box = el("div",{class:"item"});
+    box.append(acoes(D.depoimentos,i,()=>abrir("depoimentos"),"Depoimento"));
+    box.append(campo("Depoimento",d,"texto",{area:true}));
+    box.append(campo("Quem falou",d,"quem",{ph:"Cliente · Aracaju"}));
+    m.append(box);
+  });
+  const add = el("button",{class:"btn btn-ghost btn-sm"},"+ Adicionar depoimento");
+  add.onclick = ()=>{ D.depoimentos.push({texto:"",quem:""}); abrir("depoimentos"); };
+  m.append(add);
+}},
+
+instagram: { icone:"◫", nome:"Instagram", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Fotos do Instagram","Os quadradinhos da seção do Instagram no site."));
+  m.append(el("div",{class:"aviso"},"No app do Instagram, abra a publicação, toque em <b>•••</b> e escolha <b>Copiar link</b>. Cole o link aqui embaixo. A foto aparece no site direto do Instagram — se você apagar o post, ele some do site também."));
+  m.append(listaSimples(D.instagramPosts,"publicação","https://www.instagram.com/p/...",()=>abrir("instagram")));
+}},
+
+ajuda: { icone:"?", nome:"Como usar", render(){
+  const m = $("#painel");
+  m.append(cabecalho("Como usar o painel","Passo a passo, sem pressa."));
+  m.append(el("div",{class:"ajuda"},`
+    <ol>
+      <li>Abra o painel e digite a senha.</li>
+      <li>Escolha uma aba no menu da esquerda e faça as alterações.</li>
+      <li>Clique em <b>Salvar alterações</b> lá em cima. Vai baixar um arquivo chamado <code>dados.json</code>.</li>
+      <li>Envie esse <code>dados.json</code> para a pasta do site (mesma pasta do <code>ohara-imports.html</code>), substituindo o antigo.</li>
+      <li>Abra o site e confira. Se não mudou, atualize a página segurando <code>Ctrl + F5</code>.</li>
+    </ol>
+    <p style="color:#9A948B;font-size:14px">
+      <b style="color:#E0B24C">Importante:</b> as alterações só existem depois que você clica em Salvar.
+      Se fechar a página antes disso, o que você digitou se perde.
+    </p>
+    <p style="color:#9A948B;font-size:14px">
+      Para retomar um trabalho antigo, clique em <b>Abrir arquivo</b> e escolha o <code>dados.json</code> que já está no site.
+    </p>
+  `));
+}}
+};
+
+function cabecalho(t,s){ return el("div",{class:"head"},`<h2>${t}</h2><p>${s}</p>`); }
+
+/* ---------- navegação ---------- */
+let atual = "contato";
+function montarMenu(){
+  const menu = $("#menu"); menu.innerHTML = "";
+  Object.entries(ABAS).forEach(([id,a])=>{
+    const b = el("button",{class:id===atual?"on":""}, `<span aria-hidden="true">${a.icone}</span> ${a.nome}`);
+    b.onclick = ()=> abrir(id);
+    menu.appendChild(b);
+  });
+}
+function abrir(id){
+  atual = id;
+  const y = scrollY;
+  $("#painel").innerHTML = "";
+  ABAS[id].render();
+  montarMenu(); peso();
+  scrollTo({top:Math.min(y,document.body.scrollHeight)});
+}
+
+/* ---------- salvar / abrir ---------- */
+function baixar(){
+  const blob = new Blob([JSON.stringify(D,null,2)],{type:"application/json"});
+  const a = el("a",{href:URL.createObjectURL(blob),download:"dados.json"});
+  document.body.appendChild(a); a.click(); a.remove();
+}
+$("#baixar").onclick = ()=>{ baixar(); toast("Backup baixado"); };
+
+$("#salvar").onclick = async ()=>{
+  const btn = $("#salvar"); const antes = btn.textContent;
+  btn.textContent = "Salvando..."; btn.disabled = true;
+  try{
+    const r = await fetch("/api/salvar",{
+      method:"POST",
+      headers:{"content-type":"application/json","x-senha":SENHA},
+      body: JSON.stringify(D)
+    });
+    if(r.ok) toast("Pronto! O site já está atualizado.");
+    else if(r.status === 401) toast("Senha do site não confere. Avise quem cuida do site.");
+    else throw new Error(r.status);
+  }catch(err){
+    baixar();
+    toast("Sem conexão com o site — baixei o arquivo dados.json como backup");
+  }finally{ btn.textContent = antes; btn.disabled = false; }
+};
+$("#importar").onchange = (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const fr = new FileReader();
+  fr.onload = ()=>{
+    try{
+      D = Object.assign(JSON.parse(JSON.stringify(PADRAO)), JSON.parse(fr.result));
+      abrir(atual); toast("Conteúdo carregado");
+    }catch(err){ toast("Arquivo inválido"); }
+  };
+  fr.readAsText(f);
+};
+
+/* ---------- entrada ---------- */
+function entrar(){
+  if($("#pin").value !== SENHA){
+    $("#gateMsg").textContent = "Senha incorreta.";
+    $("#pin").value = ""; $("#pin").focus();
+    return;
+  }
+  $("#gate").remove();
+  $("#topo").hidden = false; $("#app").hidden = false;
+  (async ()=>{
+    for(const fonte of ["/api/dados","dados.json"]){
+      try{
+        const r = await fetch(fonte,{cache:"no-store"});
+        if(r.ok){ D = Object.assign(JSON.parse(JSON.stringify(PADRAO)), await r.json());
+                  toast("Conteúdo atual do site carregado"); break; }
+      }catch(e){}
+    }
+    abrir("contato");
+  })();
+}
+$("#entrar").onclick = entrar;
+$("#pin").onkeydown = (e)=>{ if(e.key === "Enter") entrar(); };
+$("#pin").focus();
+
+addEventListener("beforeunload",(e)=>{ if(!$("#gate")){ e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohara Imports — Importados e som automotivo | Nossa Senhora do Socorro, SE</title>
+<meta name="description" content="Produtos importados selecionados e montagem de som automotivo sob medida. Atendimento direto no WhatsApp. Nossa Senhora do Socorro, Sergipe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,500&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OHARA IMPORTS — tokens
+   Dourado extraído da própria logo: brilho #F9DC8C, núcleo #E0B24C,
+   profundidade #8A6224. Preto #08080A vindo do fundo da marca.
+   ============================================================ */
+:root{
+  --ink:#08080A;
+  --graphite:#121215;
+  --card:#17171B;
+  --line:#2A2620;
+  --line-soft:rgba(224,178,76,.16);
+  --gold:#E0B24C;
+  --gold-hi:#F9DC8C;
+  --gold-deep:#8A6224;
+  --white:#FFFFFF;
+  --mute:#9A948B;
+  --wa:#25D366;
+  --metal:linear-gradient(175deg,#F9DC8C 0%,#E0B24C 38%,#9A7130 52%,#F0CE79 78%,#E0B24C 100%);
+  --shell:min(1180px,92vw);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--white);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* tipografia */
+.display{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:.02em}
+.script{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+.eyebrow{
+  font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-soft),transparent);max-width:120px}
+.gold-text{
+  background:var(--metal);-webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+.mute{color:var(--mute)}
+
+/* estrutura */
+.shell{width:var(--shell);margin:0 auto}
+.sec{padding:92px 0;position:relative}
+.sec-head{margin-bottom:44px;max-width:620px}
+.sec-head h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(30px,5vw,50px);line-height:1.06;margin:18px 0 14px;letter-spacing:.01em}
+.sec-head p:not(.eyebrow){margin:0;color:var(--mute);font-size:16.5px}
+
+/* medidor de rolagem (VU meter) */
+.meter{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:rgba(255,255,255,.05)}
+.meter i{display:block;height:100%;width:0;background:var(--metal);box-shadow:0 0 12px rgba(224,178,76,.7)}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:3px;left:0;right:0;z-index:110;
+  background:rgba(8,8,10,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+header.stuck{border-bottom-color:var(--line);background:rgba(8,8,10,.92)}
+.bar{width:var(--shell);margin:0 auto;height:72px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:40px;height:40px;border-radius:6px;background:#000;border:1px solid var(--line)}
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:17px;letter-spacing:.32em}
+.brand .wm span{font-family:"Bodoni Moda",serif;font-style:italic;font-size:12.5px;letter-spacing:.12em;color:var(--gold);margin-top:3px;margin-left:2px}
+nav{margin-left:auto;display:flex;gap:30px}
+nav a{font-size:14px;color:#D8D3CB;position:relative;padding:6px 0;letter-spacing:.02em}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .28s ease}
+nav a:hover{color:var(--white)}
+nav a:hover::after{width:100%}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:14px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;transition:.28s ease;white-space:nowrap;
+}
+.btn-gold{background:var(--metal);color:#150F02;box-shadow:0 0 0 rgba(224,178,76,0)}
+.btn-gold:hover{box-shadow:0 8px 30px rgba(224,178,76,.34);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:#E9E5DE}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 22px rgba(224,178,76,.14)}
+.btn-sm{padding:10px 18px;font-size:12px}
+.bar .btn{padding:11px 20px;font-size:12.5px}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;align-items:center;justify-content:center}
+.burger span{display:block;width:17px;height:1.5px;background:var(--gold);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--gold)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.drawer{display:none;border-top:1px solid var(--line);padding:10px 4vw 22px}
+.drawer.open{display:block}
+.drawer a:not(.btn){display:block;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:15px}
+.drawer .btn{margin-top:16px;width:100%}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:150px 0 0;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(760px 420px at 78% 18%,rgba(224,178,76,.16),transparent 68%),
+   radial-gradient(500px 380px at 8% 76%,rgba(224,178,76,.07),transparent 70%);
+  pointer-events:none;
+}
+.grid-bg{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:74px 74px;
+  -webkit-mask-image:radial-gradient(circle at 60% 30%,#000,transparent 72%);
+  mask-image:radial-gradient(circle at 60% 30%,#000,transparent 72%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:70px}
+.hero h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:700;font-size:clamp(42px,6.6vw,78px);line-height:1;margin:22px 0 0;letter-spacing:.005em}
+.hero h1 em{display:block;font-style:italic;font-weight:500;letter-spacing:.01em;margin-top:6px}
+.hero p.lead{font-size:17.5px;color:var(--mute);max-width:48ch;margin:24px 0 34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-facts{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap}
+.hero-facts div{font-family:"Space Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hero-facts b{display:block;color:var(--gold);font-weight:700;margin-bottom:3px}
+
+/* moldura de imagem / placeholder */
+.frame{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--graphite);overflow:hidden}
+.frame::after{content:"";position:absolute;inset:0;border-radius:var(--r);box-shadow:inset 0 0 60px rgba(224,178,76,.07);pointer-events:none}
+.hero-frame{aspect-ratio:4/5;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.hero-frame::before{
+  content:"";position:absolute;inset:-30%;
+  background:conic-gradient(from 180deg,transparent,rgba(224,178,76,.22),transparent 42%);
+  animation:spin 14s linear infinite;
+}
+.slot{
+  position:absolute;inset:1px;border-radius:calc(var(--r) - 1px);
+  background:
+    linear-gradient(140deg,#1B1B20,#0D0D10 60%),
+    repeating-linear-gradient(45deg,rgba(224,178,76,.05) 0 2px,transparent 2px 9px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;
+}
+.slot .mono{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#6E6961}
+.slot svg{width:34px;height:34px;stroke:var(--gold-deep);fill:none;stroke-width:1.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- analisador de espectro (assinatura) ---------- */
+.spectrum{display:flex;align-items:flex-end;gap:3px;height:104px;width:100%;padding:0 max(0px,calc((100vw - var(--shell))/2))}
+.spectrum b{
+  flex:1;min-width:2px;border-radius:2px 2px 0 0;height:12%;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold) 34%,rgba(138,98,36,.32) 100%);
+  will-change:height;transition:height .09s linear;
+}
+.spectrum-wrap{position:relative;border-top:1px solid var(--line)}
+.spectrum-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(180deg,transparent,var(--ink));pointer-events:none}
+
+/* ---------- categorias ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{
+  position:relative;padding:30px 24px 28px;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(165deg,var(--card),#101013);transition:.3s ease;overflow:hidden;
+}
+.cat:hover{transform:translateY(-6px);border-color:rgba(224,178,76,.5);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 26px rgba(224,178,76,.12)}
+.cat svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.3;margin-bottom:18px}
+.cat h3{font-family:"Bodoni Moda",serif;font-size:21px;font-weight:700;margin:0 0 8px;letter-spacing:.03em}
+.cat p{margin:0;font-size:14px;color:var(--mute);line-height:1.5}
+.cat.star{border-color:rgba(224,178,76,.45);background:linear-gradient(165deg,#1E1A11,#0F0E0B)}
+.cat .tag{
+  position:absolute;top:16px;right:16px;font-family:"Space Mono",monospace;font-size:9.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:#150F02;background:var(--metal);
+  padding:4px 9px;border-radius:999px;
+}
+
+/* ---------- som automotivo ---------- */
+.som{background:var(--graphite);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.som::before{
+  content:"";position:absolute;inset:0;opacity:.45;
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent);
+}
+.som-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.wave{display:flex;align-items:center;gap:4px;height:180px;margin:0 0 34px}
+.wave b{flex:1;background:linear-gradient(180deg,transparent,var(--gold) 22%,var(--gold-hi) 50%,var(--gold) 78%,transparent);border-radius:99px;height:14%;opacity:.85;transition:height .12s linear}
+.specs{list-style:none;padding:0;margin:30px 0 34px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.specs li{background:#141418;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14.5px}
+.specs li span{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);flex-shrink:0}
+
+/* ---------- como funciona ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.step{padding:0 22px 0 0;position:relative}
+.step .num{
+  font-family:"Bodoni Moda",serif;font-size:15px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;
+  color:var(--gold);background:var(--ink);position:relative;z-index:2;margin-bottom:20px;
+}
+.step::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--line-soft),transparent)}
+.step:first-child::before{left:22px}
+.step h3{font-size:16px;margin:0 0 8px;font-weight:600;letter-spacing:.01em}
+.step p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
+.note{
+  margin-top:44px;border-left:2px solid var(--gold);padding:16px 22px;background:rgba(224,178,76,.05);
+  border-radius:0 10px 10px 0;font-size:15px;color:#D8D3CB;
+}
+
+/* ---------- catálogo ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{
+  padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--mute);transition:.25s;
+}
+.chip:hover{color:var(--white);border-color:var(--gold-deep)}
+.chip.on{background:var(--metal);color:#150F02;border-color:transparent;font-weight:600}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;transition:.3s ease;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-5px);border-color:rgba(224,178,76,.45);box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 24px rgba(224,178,76,.1)}
+.prod .ph{position:relative;aspect-ratio:1;overflow:hidden}
+.prod .ph .slot{inset:0;border-radius:0}
+.prod .info{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod .cat-label{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.prod h3{font-family:"Bodoni Moda",serif;font-size:18px;font-weight:400;margin:0;letter-spacing:.02em}
+.prod .preco{font-family:"Space Mono",monospace;font-size:14px;color:var(--gold);letter-spacing:.04em}
+.prod .btn{margin-top:auto;width:100%}
+
+/* ---------- sobre ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about p:not(.eyebrow):not(.quote){color:#CFC9C0;font-size:16.5px}
+.about .quote::before{content:"“"}
+.about .quote::after{content:"”"}
+.about .quote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:26px;line-height:1.35;color:var(--white);margin:0 0 26px}
+.mark{position:relative;display:flex;align-items:center;justify-content:center;padding:50px 0}
+.mark img{width:200px;height:200px;border-radius:20px;border:1px solid var(--line);position:relative;z-index:2}
+.mark::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(224,178,76,.22),transparent 66%);filter:blur(6px)}
+
+/* ---------- depoimentos ---------- */
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dep{border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;background:linear-gradient(165deg,var(--card),#101013)}
+.dep p{font-family:"Bodoni Moda",serif;font-style:italic;font-size:18px;line-height:1.5;margin:0 0 20px;color:#EDE9E2}
+.dep .who{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:12px;margin-bottom:14px}
+
+/* ---------- instagram ---------- */
+.ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ig-cell{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--graphite)}
+.ig-cell .slot{inset:0;border-radius:0;transition:transform .45s ease,filter .45s ease}
+.ig-fit{position:absolute;top:0;left:0;width:326px;height:760px;transform-origin:top left;transition:filter .4s ease}
+.ig-fit iframe{width:326px;height:760px;border:0;display:block;pointer-events:none;background:#000}
+.ig-cover{position:absolute;inset:0;z-index:3;display:block}
+.ig-cell::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 0 1px transparent;transition:.35s}
+.ig-cell:hover::after{box-shadow:inset 0 0 0 1px rgba(224,178,76,.6),inset 0 0 30px rgba(224,178,76,.18)}
+.ig-cell:hover .ig-fit{filter:brightness(1.12) saturate(1.08)}
+.ig-cell:hover .slot{transform:scale(1.07);filter:brightness(1.3)}
+.ig-hint{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6E6961;margin-top:18px;text-align:center}
+.handle{font-family:"Bodoni Moda",serif;font-style:italic;font-size:26px;color:var(--gold)}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--line);background:#050506;padding:66px 0 30px;position:relative}
+.foot{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:44px}
+.foot h4{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;font-weight:400}
+.foot p,.foot a:not(.btn){font-size:14.5px;color:var(--mute);margin:0 0 10px;display:block}
+.foot a:not(.btn):hover{color:var(--gold)}
+.foot .brand img{width:56px;height:56px}
+.foot .brand{margin-bottom:20px}
+.bignum{font-family:"Bodoni Moda",serif;font-size:26px;color:var(--white);letter-spacing:.02em;margin-bottom:14px !important}
+.copy{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#6E6961}
+
+/* ---------- botão flutuante ---------- */
+.float{
+  position:fixed;right:20px;bottom:20px;z-index:115;width:58px;height:58px;border-radius:50%;
+  background:var(--wa);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .3s;
+}
+.float:hover{transform:scale(1.08)}
+.float svg{width:30px;height:30px;fill:#fff}
+.float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
+
+/* revelação no scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1000px){
+  nav,.bar .btn{display:none}
+  .burger{display:flex}
+  .hero{padding-top:118px}
+  .hero-grid{grid-template-columns:1fr;gap:38px;padding-bottom:50px}
+  .hero-frame{aspect-ratio:16/11;max-height:340px}
+  .cats,.prods,.ig{grid-template-columns:repeat(2,1fr)}
+  .som-grid,.about{grid-template-columns:1fr;gap:36px}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .step{padding:0 0 0 0}
+  .step::before{display:none}
+  .step .num{margin-bottom:12px}
+  .deps{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr;gap:32px}
+  .spectrum{height:72px}
+  .wave{height:120px}
+}
+@media (max-width:520px){
+  .sec{padding:64px 0}
+  .prods{grid-template-columns:1fr}
+  .ig{grid-template-columns:repeat(3,1fr);gap:8px}
+  .hero-cta .btn{flex:1}
+  .mark img{width:150px;height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+
+<header id="hd">
+  <div class="bar">
+    <a href="#topo" class="brand" aria-label="Ohara Imports, página inicial">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFiNzAxMDAwMGRkMDIwMDAwMTQwNDAwMDA0MzA0MDAwMDljMDQwMDAwZDYwNjAwMDAxZDA5MDAwMDc2MDkwMDAwYjUwOTAwMDBmOTA5MDAwMDE4MGMwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAIIAAQEAAgMBAAAAAAAAAAAAAAAHAwYBAgUEEAABAgMDBwYKCgMAAAAAAAABAgMABBEFEjEQEyEiQVFxMEBCYfDxFCMyQ1BSgZGhsQYVJDM0YHJz0eE1gsERAQABAgQEBQUBAQAAAAAAAAERACExQVFhEHGBkTChscHwQFDR4fEgYP/aAAwDAQACAAMAAAABjIAABycM/Zz8zNiccAAAWaM2YjIAAGw6/TPkz6f7fbbfj+iV/F6vmep8fzjv0AAWaM2YjIAAOfd8HJ17bDn1v1cPfF5+f482PoO3AACzRmzEZKKTpT/rJK+3dSelHJ1z0uRDuPU9005T8pKyhE9UWdCzRmzEl3nQ6CTXPg+83/atQ44ZfTj9N5aDvP0dzD5W/aCfHufk5SZVHQ7Aa3LbnJjxbNGbMRneNHFOyS0Z9t0sN40cb3ogbT6mhD0Nzng3jS8Y77towWaM2YjIAABtvXtqSgYsfOiN58rs1sZOgACzRmzEZAAABmwgAAAAs0ZsxGQAAAAAAAALNGbMRlZhGVmEZWYRlZhGVmEZWYRlZhGVmEZWYRmzB//aAAgBAQABBQLndIpFOYIl6IYqpT0rrPJuqPL2gAGJTxSX6B2a+95cTBuMTAZLMwc9MElfLg5JV7MqcWVk8xryclINpb+u0JhKZa0YU0W128gIeh5Cfq+LLabZZm2Mw5YyAuYetNtC80zaDcWIyCu22U1yMovrt53xsNrKFW4kFdqWYZlz6gMWhL5iSl2S85bMzR620hwWH+JmpJ4u2ZLKkkw59lkZf7VI5Gl3FW41eVEuwp5dtuDO/SH7+Hv8d9H2KrcscuK8B+yWH+KXbD7b9upUTJsZ9205DwldmyHgrk9L5h7JI2nmk+CSC4M/Lyab1VWxNImHYcmmzJqm20ScWXNiWelH2WZyZUFOSU42piyplqWUpV4g0i1ZpuZ9HspQWhLMqUJVuraWUrfaSGuXSsp/K/8A/9oACAEDAAE/AeVaTULJ6I0e2GmwU6d6ficIXieJ5AGkJXhpoAawT6GArFyLvoP/2gAIAQIAAT8B5WZdKVMoHnFUJ6gKn3xMzKkuUSNF1ftuJJKuAOgddYbNUpO8DkFJCqVGGkdRhxkUWbt5SklPEbq7BCRQAbh6GUqkZ4bj3wHOo9q/x6D/AP/aAAgBAQAGPwL0aXFYbBvgAJCq9HZCEDQkk6evthChuPMGqYVHyi9513VbHVvhhHWflDn6jzDNq0pxG8RepeXsrgIS6qquG3RCidBJNRu5lfxpgOuCo4k1574RMmiOinaqKNyyAnr7oISnMP7Nx7e+LihQpNDCboA1BgKbTkaVQXr+NNOKtuRvOJBVMK0VHVo7dcLR6p+Gz4QgKAUNbQdOyFJ8Fa1VEe48IWW2808gVujBQyLdWNRpJPt7obeQNR1Px7sqE+soD3mA2PJbSKDjkChoKTUQy6POoFe3tgKziE6oFDjtj79uG0VCqOYjDpQhA6RpCEIwYApx7UhmZTg4mh49vlCOCvlDhDS6Fauid8OvvamrQA4nIlPTmDU8O6kLb6bBvDhj/OVKvVIPuhEwnSh1I09fdkShOKobaHmkge3upCf2x8zka/c/6qFunBsUFd5/qCozDVVGuO+HGb6XCnWRd9/8wj/b5QqqqoSs6tBhWEOhZUy4NXcDCEesdPDb8IHjm0JQLoSThFc82pKhQprjC0bjo4HDKWnU5xk7No4RUTBQPVPdBEqLyz5xUVO+pgKbNRcAwptORtmuuldSKfq/mAyg66zVzR26sgUfJwVwP9xfveK1qGh2iHCMCpRHvhcu+aDFCsaHvhxazrBNECh0wScTpiu6G3EnXu0WKej6q00zhpephcpFAnA+vjVsq+BjydbVqi/5Na1NfdwrDYuhdUqJJOPlU0eyELAoTjp093MKjtX8r//aAAgBAQEBPyH6oJoqTywxppHjltthScOlObhiRgz3IM6gsLNSbryi1AFwYOlDxiswr1MVGFdNQJhe04axQN4ydBh3aMfCv45Ts97rtts0xtRD5GYxWMLgVBB5WyW4Bp+KBWdapy5/RELci3IFEE7GNYhqWV2l9BPAvhS8Lh9He+Qc21NmbgQnyh60ONAoPbgewN6b2SnWjgWeAE7HAQDTGKR1HCeYZEbSzZQeSkVzQ3xLrClqkkAMeTUq+5wXkKghfzpDbARjgMxWSSSHW2BqB4G2AIGhuO3H+emFM2o3IkT6QdOC7wiblAJEjmI9gdKFcWYuBU8r1/VaZ128pl71jBHyDi9C9TYgWOVr5AKwUFskk9ynzmul0EBIEXtQFQnbkWcN0AKWWtO7gwvoHWtVbhx+iPbjBn5VNaaUMgW7w7PAEpSOWq7BelqyM80W7OIr59SEDJJYc/b1VOPRblOtDmzqZKRg6sOteV9WhRTbiCiJicN6HhhEzCwDC5fuUoeTyC/qVLgxujVN/kVON5NdLCL61oW/mvI8S81yfRnFr3KbnTIud5etIFPCWHKY7AGs1ObVZDdWZWk0GhVcanPgbHMmIic2GSnHuNhGcTngOCDwxtT0NgUoMJrABoIibLGFK3KxqKStBbp2VhbXdUq4lgkk5zlgF9aa4kU7t2nYLKkdysiqlCEvjg3U7fbzEtvtJGRrLzpTsPJgZyhCe9MwXJ5HMt4BRLmULyILGDoFh3qWlMU1MtiUh0TP6BmWGE6CHuP/AC//2gAMAwEBAgEDAQAAEAQQRRAQQQQQQQfYPiQQQQQQVrg4QQQRdDSVdUTQQRUU+eCaaHQUWcZcUQcQQQQQVF+AQQQQQQUQQQQQQQQQQQQQQQQQQQQQQQQQQf/aAAgBAwEBPxDxTua+NVQPIq/9+wFi3LvShB6ep4CyhiSHccnalt0Aydd2pldV+zX2Vpqep/KYzctj5fn7H//aAAgBAgEBPxDxbKHLEInJhHev0sEB7qp3ifl4FkDITMME0fbhwAKyug+cvs0EYW8QY1kQMDlyZ/qgUIJiFi880/Y3/9oACAEBAQE/EPqkp16usly0o8qYeOZDGNg8n2ZFYZTTl/BLJWUfRfsqdnVp3lVZUhy8bGVml0jSo/1iqhv4mrgZTzu7lRPTgnxVCNZHn6j65Z6SViVQ+X2LUDUjGNDYsuhGSt0u6TG6M6WDx8h4WcQZSZ19LNw5K0LiEJZbZVLhh9AMqdK+FqrEuwwaBJcozlIE5vUWyPCt/stYpFoROp5hycyku+82XYITw0RoyYsNJnwukRxnSC7tHxv6DUVT8hjMOZFmsr1jYp7K+fZ5Bu2A4R4niXJMhPOKgCbRIToC9QuM0YMckPJqy974Ap4Y6MAMlkqV46mZUArfD0AN/kfTHtirzQpD1Hor5Hej+gKEj54RMcMnRLmxAKaGsovztcnMBjUw6s18tcnyp/4FSALcyEcv210wVLOdPMcCBmp2e6Cvmy/Fh/gCnl8phGqy3Kv90+B78u/NyDhHwt1o4OXLtGVIbpaGGz5FYTQOpPQUyKjgX6lH90RJCe9poK8b/Yrj+bN6uxlmQuKe3+PbqfZ+UwJUcc07yCQ1aujRIWYX4Dg7paAm1ZgIEjE4wjR9Hg76HqsMYXZGrwe/UZqsZpoEuL3wa51PWZ5IO1KYIDBxVjF1BS8bmTyd2kNhNAkj3qbK+sdQR4H+CT9RDjFvo4lW+XO4MR+FWg9EEy+VA+K+kAJ1a6G3XUF0CWESorGjEHLTn6DOp+as+qP+X//Z" alt="Logo Ohara Imports">
+      <span class="wm"><b>OHARA</b><span>imports</span></span>
+    </a>
+    <nav>
+      <a href="#topo">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#som">Som Automotivo</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-gold" data-wa href="#">Fazer pedido</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#topo">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#som">Som Automotivo</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+    <a class="btn btn-gold" data-wa href="#">Fazer pedido</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="grid-bg"></div>
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">Nossa Senhora do Socorro · SE</p>
+      <h1><span data-bind="textos.heroTitulo">Importados com atitude.</span><em class="gold-text" data-bind="textos.heroDestaque">Som que se sente.</em></h1>
+      <p class="lead" data-bind="textos.heroSub">Peças importadas escolhidas uma a uma e montagem de som automotivo feita sob medida. Você fala com a gente no WhatsApp e sai com o pedido resolvido.</p>
+      <div class="hero-cta">
+        <a href="#produtos" class="btn btn-gold">Ver catálogo</a>
+        <a class="btn btn-ghost" data-wa href="#">Falar no WhatsApp</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>Sob encomenda</b>Peças específicas</div>
+        <div><b>Instalação</b>Som com acabamento</div>
+        <div><b>Direto com o dono</b>Atendimento 1 a 1</div>
+      </div>
+    </div>
+    <div class="frame hero-frame">
+      <!-- TROCAR: substitua este bloco por <img src="sua-foto.jpg" alt="..."> -->
+      <div class="slot">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M7 8h.01"/></svg>
+        <p class="mono">Foto de destaque<br>1080 × 1350</p>
+      </div>
+    </div>
+  </div>
+  <div class="spectrum-wrap"><div class="spectrum" id="spec" aria-hidden="true"></div></div>
+</section>
+
+<!-- ============ CATEGORIAS ============ -->
+<section class="sec shell" id="produtos-cats">
+  <div class="sec-head rv">
+    <p class="eyebrow">O que vendemos</p>
+    <h2 data-bind="textos.catsTitulo">Quatro frentes, um atendimento só</h2>
+    <p data-bind="textos.catsSub">Do look completo ao subwoofer instalado.</p>
+  </div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<!-- ============ SOM AUTOMOTIVO ============ -->
+<section class="sec som" id="som">
+  <div class="shell som-grid">
+    <div class="rv">
+      <p class="eyebrow">A paixão da casa</p>
+      <h2 style="font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(30px,5vw,50px);line-height:1.06;margin:18px 0 16px" data-bind="textos.somTitulo">Montagem de som automotivo</h2>
+      <p class="mute" style="font-size:16.5px;max-width:52ch" data-bind="textos.somTexto">Cada carro é um projeto. A gente conversa sobre o que você quer ouvir, dimensiona os componentes, monta e instala com acabamento — sem gambiarra e sem fio aparente.</p>
+      <ul class="specs" id="specs"></ul>
+      <a class="btn btn-gold" data-wa data-msg="Olá! Quero um orçamento de som automotivo." href="#">Solicitar orçamento</a>
+    </div>
+    <div class="rv">
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="frame" style="aspect-ratio:16/10">
+        <!-- TROCAR: foto de uma instalação pronta -->
+        <div class="slot">
+          <svg viewBox="0 0 24 24"><path d="M3 13l2-5h14l2 5v5h-3M6 18H3v-5"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></svg>
+          <p class="mono">Foto do som montado</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="sec shell">
+  <div class="sec-head rv">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Do primeiro "oi" ao pedido na mão</h2>
+  </div>
+  <div class="steps">
+    <div class="step rv"><div class="num">01</div><h3>Escolha ou descreva</h3><p>Veja o catálogo ou conte o que você procura, mesmo que não esteja listado.</p></div>
+    <div class="step rv"><div class="num">02</div><h3>Chame no WhatsApp</h3><p>O atendimento é direto, sem carrinho e sem cadastro.</p></div>
+    <div class="step rv"><div class="num">03</div><h3>Receba valores e prazo</h3><p>Confirmamos disponibilidade, preço final e tempo de entrega.</p></div>
+    <div class="step rv"><div class="num">04</div><h3>Feche o pedido</h3><p>Combinamos entrega ou agendamos a instalação do som.</p></div>
+  </div>
+  <p class="note rv"><strong>Itens sob encomenda</strong> — peças específicas e projetos de som são tratados por consulta, no direct ou no WhatsApp, com orçamento feito caso a caso.</p>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<section class="sec shell" id="produtos">
+  <div class="sec-head rv">
+    <p class="eyebrow">Catálogo</p>
+    <h2 data-bind="textos.catalogoTitulo">Uma amostra do que tem na loja</h2>
+    <p data-bind="textos.catalogoSub">O estoque gira rápido.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="prods" id="prods"></div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="sec shell" id="sobre">
+  <div class="about">
+    <div class="rv">
+      <p class="eyebrow">Sobre</p>
+      <p class="quote" style="margin-top:20px" data-bind="textos.sobreCitacao">Trazer coisa boa de fora e entregar um som que arrepia — é isso que a Ohara faz.</p>
+      <p data-bind="textos.sobreP1">A Ohara Imports nasceu do gosto por produto bom: roupa original, eletrônico que funciona, acessório que dura. Com o tempo, o som automotivo virou a especialidade da casa — o tipo de trabalho que exige projeto, paciência e acabamento.</p>
+      <p data-bind="textos.sobreP2">Atendimento próximo, sem intermediário: quem responde no WhatsApp é quem separa o produto e monta o som.</p>
+    </div>
+    <div class="mark rv">
+      <img src="data:image/jpeg;base64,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" alt="Marca Ohara Imports">
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS (placeholder) ============ -->
+<section class="sec shell">
+  <div class="sec-head rv">
+    <p class="eyebrow">Quem já comprou</p>
+    <h2>Depoimentos</h2>
+    <p>Textos de exemplo — substitua pelas avaliações reais dos clientes.</p>
+  </div>
+  <div class="deps" id="deps"></div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="sec shell" id="instagram">
+  <div class="ig-head rv">
+    <div>
+      <p class="eyebrow">No Instagram</p>
+      <h2 style="font-family:'Bodoni Moda',serif;font-weight:700;font-size:clamp(28px,4.6vw,44px);margin:16px 0 8px">Siga a Ohara Imports</h2>
+      <p class="handle" data-bind="contato.handle">@oharaimports</p>
+    </div>
+    <a class="btn btn-ghost" data-ig href="https://www.instagram.com/oharaimports/" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      Abrir o perfil
+    </a>
+  </div>
+  <div class="ig" id="ig"></div>
+
+  <!-- OPÇÃO B (feed 100% automático): crie um widget no LightWidget / SnapWidget / Behold,
+       apague a linha <div class="ig" id="ig"></div> acima e cole o script deles aqui dentro. -->
+  <div id="ig-widget"></div>
+
+  <p class="ig-hint" id="igHint"></p>
+</section>
+
+<!-- ============ CONTATO / RODAPÉ ============ -->
+<footer id="contato">
+  <div class="shell">
+    <div class="foot">
+      <div>
+        <div class="brand">
+          <img src="data:image/jpeg;base64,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" alt="Logo Ohara Imports">
+          <span class="wm"><b>OHARA</b><span>imports</span></span>
+        </div>
+        <p data-bind="textos.rodapeFrase">Importados selecionados e montagem de som automotivo sob medida.</p>
+        <a class="btn btn-gold btn-sm" data-wa href="#" style="margin-top:8px">Chamar no WhatsApp</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p class="bignum" data-bind="contato.telefone">(79) 99635-0126</p>
+        <a data-ig href="https://www.instagram.com/oharaimports/" target="_blank" rel="noopener" data-bind="contato.handle">@oharaimports</a>
+        <p data-bind="contato.local">Nossa Senhora do Socorro, SE</p>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <div id="horarios"></div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr"></span> Ohara Imports. Todos os direitos reservados.</span>
+      <span>Nossa Senhora do Socorro · Sergipe · Brasil</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float" data-wa href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1115.5-3.9 8.2 8.2 0 01-8.2 7.8z"/></svg>
+</a>
+
+<script>
+
+/* ============================================================
+   OHARA IMPORTS — motor do site
+   O conteúdo vem do arquivo dados.json (editado pelo painel).
+   Se o arquivo não existir, o site usa os valores PADRÃO abaixo.
+   ============================================================ */
+
+const PADRAO = {
+  contato: {
+    whatsapp: "5579996350126",
+    telefone: "(79) 99635-0126",
+    mensagemPadrao: "Olá! Vi o site da Ohara Imports e quero saber mais.",
+    instagram: "https://www.instagram.com/oharaimports/",
+    handle: "@oharaimports",
+    local: "Nossa Senhora do Socorro, SE",
+    horarios: ["Segunda a sexta · 09h às 18h", "Sábado · 09h às 13h", "Domingo · fechado"]
+  },
+  textos: {
+    heroTitulo: "Importados com atitude.",
+    heroDestaque: "Som que se sente.",
+    heroSub: "Peças importadas escolhidas uma a uma e montagem de som automotivo feita sob medida. Você fala com a gente no WhatsApp e sai com o pedido resolvido.",
+    catsTitulo: "Quatro frentes, um atendimento só",
+    catsSub: "Do look completo ao subwoofer instalado. Se não estiver no catálogo, a gente procura pra você.",
+    somTitulo: "Montagem de som automotivo",
+    somTexto: "Cada carro é um projeto. A gente conversa sobre o que você quer ouvir, dimensiona os componentes, monta e instala com acabamento — sem gambiarra e sem fio aparente.",
+    catalogoTitulo: "Uma amostra do que tem na loja",
+    catalogoSub: "O estoque gira rápido. Chame no WhatsApp para confirmar tamanho, cor e disponibilidade.",
+    sobreCitacao: "Trazer coisa boa de fora e entregar um som que arrepia — é isso que a Ohara faz.",
+    sobreP1: "A Ohara Imports nasceu do gosto por produto bom: roupa original, eletrônico que funciona, acessório que dura. Com o tempo, o som automotivo virou a especialidade da casa — o tipo de trabalho que exige projeto, paciência e acabamento.",
+    sobreP2: "Atendimento próximo, sem intermediário: quem responde no WhatsApp é quem separa o produto e monta o som.",
+    rodapeFrase: "Importados selecionados e montagem de som automotivo sob medida."
+  },
+  categorias: [
+    { nome: "Moda", titulo: "Moda importada", descricao: "Roupas e peças originais, numeração conferida antes de enviar.", icone: "roupa", destaque: false },
+    { nome: "Eletrônicos", titulo: "Eletrônicos e gadgets", descricao: "Fones, smartwatches e acessórios de tecnologia do dia a dia.", icone: "eletronico", destaque: false },
+    { nome: "Acessórios", titulo: "Acessórios", descricao: "Relógios, óculos e detalhes que fecham o visual.", icone: "acessorio", destaque: false },
+    { nome: "Som Automotivo", titulo: "Som automotivo", descricao: "Projeto, montagem e instalação com acabamento no seu carro.", icone: "som", destaque: true }
+  ],
+  somItens: [
+    { rotulo: "Projeto", texto: "Dimensionamento de módulo, alto-falantes e caixa" },
+    { rotulo: "Montagem", texto: "Cabeamento, isolamento e acabamento interno" },
+    { rotulo: "Orçamento", texto: "Sob consulta, conforme o carro e o objetivo" }
+  ],
+  produtos: [
+    { nome: "Camiseta importada", categoria: "Moda" },
+    { nome: "Conjunto masculino", categoria: "Moda" },
+    { nome: "Tênis importado", categoria: "Moda" },
+    { nome: "Fone bluetooth", categoria: "Eletrônicos" },
+    { nome: "Smartwatch", categoria: "Eletrônicos" },
+    { nome: "Relógio masculino", categoria: "Acessórios" },
+    { nome: "Óculos de sol", categoria: "Acessórios" },
+    { nome: "Módulo amplificador", categoria: "Som Automotivo" },
+    { nome: "Alto-falante 6x9", categoria: "Som Automotivo" },
+    { nome: "Subwoofer com caixa", categoria: "Som Automotivo" },
+    { nome: "Kit de instalação", categoria: "Som Automotivo" },
+    { nome: "Boné importado", categoria: "Moda" }
+  ],
+  depoimentos: [
+    { texto: "Comprei duas peças e chegou tudo certinho, do jeito que combinamos.", quem: "Cliente · Aracaju" },
+    { texto: "Montou o som do meu carro e ficou melhor do que eu esperava. Acabamento impecável.", quem: "Cliente · Socorro" },
+    { texto: "Atendimento rápido no WhatsApp e preço justo. Já virei cliente fixo.", quem: "Cliente · Sergipe" }
+  ],
+  instagramPosts: []
+};
+
+/* ícones das categorias (usados pelo painel também) */
+const ICONES = {
+  roupa: '<path d="M8 3l4 3 4-3 4 3-2 4h-2v11H8V10H6L4 6z"/>',
+  eletronico: '<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M9 18h6M9 6h6"/>',
+  acessorio: '<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 3h6M9 21h6"/>',
+  som: '<circle cx="12" cy="14" r="5"/><circle cx="12" cy="14" r="1.6"/><path d="M5 3h14v18H5zM9 6h6"/>',
+  caixa: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  estrela: '<path d="M12 3l2.6 5.6 6.4.8-4.7 4.3 1.3 6.3L12 17l-5.6 3 1.3-6.3L3 9.4l6.4-.8z"/>'
+};
+
+let D = PADRAO;
+
+/* mescla o dados.json por cima do padrão */
+function mesclar(base, novo) {
+  const out = JSON.parse(JSON.stringify(base));
+  for (const k in novo) {
+    if (novo[k] === undefined || novo[k] === null) continue;
+    if (Array.isArray(novo[k])) out[k] = novo[k];
+    else if (typeof novo[k] === "object") out[k] = { ...out[k], ...novo[k] };
+    else out[k] = novo[k];
+  }
+  return out;
+}
+
+/* ---------- helpers ---------- */
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const waLink = (msg) => `https://wa.me/${D.contato.whatsapp}?text=${encodeURIComponent(msg || D.contato.mensagemPadrao)}`;
+const phSVG = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.4"/><path d="M6.5 8h.01"/></svg>';
+const slot = (label) => `<div class="slot">${phSVG}<p class="mono">${esc(label)}</p></div>`;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- textos ---------- */
+function aplicarTextos() {
+  $$("[data-bind]").forEach(el => {
+    const [grupo, chave] = el.dataset.bind.split(".");
+    const v = D[grupo] && D[grupo][chave];
+    if (v != null) el.textContent = v;
+  });
+  $$("[data-wa]").forEach(el => {
+    el.href = waLink(el.dataset.msg);
+    el.target = "_blank"; el.rel = "noopener";
+  });
+  $$("[data-ig]").forEach(el => { el.href = D.contato.instagram; });
+  $("#horarios").innerHTML = D.contato.horarios.map(h => `<p>${esc(h)}</p>`).join("");
+  $("#specs").innerHTML = D.somItens.map(i =>
+    `<li><span>${esc(i.rotulo)}</span> ${esc(i.texto)}</li>`).join("");
+}
+
+/* ---------- categorias ---------- */
+function renderCategorias() {
+  $("#cats").innerHTML = D.categorias.map(c => `
+    <article class="cat rv in${c.destaque ? " star" : ""}">
+      ${c.destaque ? '<span class="tag">Carro-chefe</span>' : ""}
+      <svg viewBox="0 0 24 24">${ICONES[c.icone] || ICONES.caixa}</svg>
+      <h3>${esc(c.titulo || c.nome)}</h3>
+      <p>${esc(c.descricao)}</p>
+    </article>`).join("");
+}
+
+/* ---------- catálogo ---------- */
+let ativo = "Todos";
+function renderCatalogo() {
+  const filtros = $("#filters"), grid = $("#prods");
+  const nomes = D.categorias.map(c => c.nome);
+  if (!nomes.includes(ativo)) ativo = "Todos";
+  filtros.innerHTML = ["Todos", ...nomes]
+    .map(c => `<button class="chip${c === ativo ? " on" : ""}">${esc(c)}</button>`).join("");
+  $$("button", filtros).forEach(b => b.onclick = () => { ativo = b.textContent; renderCatalogo(); });
+
+  const lista = D.produtos.filter(p => ativo === "Todos" || p.categoria === ativo);
+  grid.innerHTML = lista.length ? lista.map(p => `
+    <article class="prod">
+      <div class="ph">${p.img
+        ? `<img src="${p.img}" alt="${esc(p.nome)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`
+        : slot("Foto do produto")}</div>
+      <div class="info">
+        <span class="cat-label">${esc(p.categoria)}</span>
+        <h3>${esc(p.nome)}</h3>
+        ${p.preco ? `<span class="preco">${esc(p.preco)}</span>` : ""}
+        <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener"
+           href="${waLink("Olá! Tenho interesse no produto: " + p.nome + ".")}">Pedir no WhatsApp</a>
+      </div>
+    </article>`).join("")
+    : `<p class="mute">Nenhum produto nesta categoria por enquanto.</p>`;
+}
+
+/* ---------- depoimentos ---------- */
+function renderDepoimentos() {
+  $("#deps").innerHTML = D.depoimentos.map(d => `
+    <article class="dep">
+      <div class="stars">★★★★★</div>
+      <p>"${esc(d.texto)}"</p>
+      <div class="who">${esc(d.quem)}</div>
+    </article>`).join("");
+}
+
+/* ---------- feed do instagram (embeds reais dos posts) ---------- */
+const IG_W = 326, IG_HEAD = 54;
+function renderInstagram() {
+  const host = $("#ig"), hint = $("#igHint");
+  const codigo = (url) => {
+    const m = String(url).match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);
+    return m ? m[1] : null;
+  };
+  const codigos = (D.instagramPosts || []).map(codigo).filter(Boolean);
+  const celulas = codigos.length ? codigos : new Array(8).fill(null);
+
+  host.innerHTML = celulas.map(code => `
+    <div class="ig-cell">
+      ${slot("Post")}
+      ${code ? `<div class="ig-fit"><iframe loading="lazy" scrolling="no" title="Publicação no Instagram"
+                   src="https://www.instagram.com/p/${code}/embed/"></iframe></div>` : ""}
+      <a class="ig-cover" target="_blank" rel="noopener" aria-label="Ver no Instagram"
+         href="${code ? `https://www.instagram.com/p/${code}/` : D.contato.instagram}"></a>
+    </div>`).join("");
+
+  hint.textContent = codigos.length ? "" : "Adicione os links dos posts pelo painel para carregar as fotos reais";
+  ajustarIG();
+}
+function ajustarIG() {
+  $$("#ig .ig-cell").forEach(cell => {
+    const fit = $(".ig-fit", cell);
+    if (!fit) return;
+    fit.style.transform = `scale(${cell.clientWidth / IG_W}) translateY(${-IG_HEAD}px)`;
+  });
+}
+addEventListener("resize", ajustarIG, { passive: true });
+addEventListener("load", ajustarIG);
+
+/* ---------- assinatura: espectro + onda ---------- */
+function animarSom() {
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const spec = $("#spec"), wave = $("#wave");
+  const nS = innerWidth < 640 ? 34 : 64, nW = innerWidth < 640 ? 22 : 38;
+  const build = (host, n) => Array.from({ length: n }, () => host.appendChild(document.createElement("b")));
+  const bS = build(spec, nS), bW = build(wave, nW);
+
+  if (reduz) {
+    bS.forEach((b, i) => b.style.height = (18 + Math.abs(Math.sin(i * .6)) * 52) + "%");
+    bW.forEach((b, i) => b.style.height = (22 + Math.abs(Math.sin(i * .5)) * 58) + "%");
+    return;
+  }
+  let t = 0;
+  (function tick() {
+    t += 0.045;
+    bS.forEach((b, i) => {
+      const g = Math.sin(t * 1.6 + i * .42) * Math.sin(t * .55 + i * .13) * Math.cos(t * .9 + i * .07);
+      const env = 1 - Math.abs(i / (nS - 1) - .5) * .75;
+      b.style.height = (10 + Math.abs(g) * 88 * env) + "%";
+    });
+    bW.forEach((b, i) => {
+      const g = Math.sin(t * 2.1 + i * .55) * Math.cos(t * .8 + i * .2);
+      const env = Math.sin((i / (nW - 1)) * Math.PI);
+      b.style.height = (12 + Math.abs(g) * 82 * env) + "%";
+    });
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ---------- medidor de rolagem, menu, revelação ---------- */
+function interacoes() {
+  const fill = $("#meterFill"), hd = $("#hd");
+  const onScroll = () => {
+    const max = document.body.scrollHeight - innerHeight;
+    fill.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    hd.classList.toggle("stuck", scrollY > 20);
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  const burger = $("#burger"), drawer = $("#drawer");
+  burger.onclick = () => burger.setAttribute("aria-expanded", drawer.classList.toggle("open"));
+  $$("a", drawer).forEach(a => a.onclick = () => {
+    drawer.classList.remove("open"); burger.setAttribute("aria-expanded", false);
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: "0px 0px -40px" });
+  $$(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+
+  $("#yr").textContent = new Date().getFullYear();
+}
+
+/* ---------- carregar conteúdo e montar a página ---------- */
+async function iniciar() {
+  let dados = window.OHARA_DADOS || null;
+  // 1º tenta a API (conteúdo salvo pelo painel), depois o arquivo dados.json
+  if (!dados) {
+    for (const fonte of ["/api/dados", "dados.json"]) {
+      try {
+        const r = await fetch(fonte, { cache: "no-store" });
+        if (r.ok) { dados = await r.json(); break; }
+      } catch (e) { /* segue para a próxima fonte */ }
+    }
+  }
+  if (dados) D = mesclar(PADRAO, dados);
+
+  aplicarTextos();
+  renderCategorias();
+  renderCatalogo();
+  renderDepoimentos();
+  renderInstagram();
+}
+
+animarSom();
+interacoes();
+iniciar();
+
+</script>
+</body>
+</html>

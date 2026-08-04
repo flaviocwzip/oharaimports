@@ -1,0 +1,139 @@
+{
+  "contato": {
+    "whatsapp": "5579996350126",
+    "telefone": "(79) 99635-0126",
+    "mensagemPadrao": "Olá! Vi o site da Ohara Imports e quero saber mais.",
+    "instagram": "https://www.instagram.com/oharaimports/",
+    "handle": "@oharaimports",
+    "local": "Nossa Senhora do Socorro, SE",
+    "horarios": [
+      "Segunda a sexta · 09h às 18h",
+      "Sábado · 09h às 13h",
+      "Domingo · fechado"
+    ]
+  },
+  "textos": {
+    "heroTitulo": "Importados com atitude.",
+    "heroDestaque": "Som que se sente.",
+    "heroSub": "Peças importadas escolhidas uma a uma e montagem de som automotivo feita sob medida. Você fala com a gente no WhatsApp e sai com o pedido resolvido.",
+    "catsTitulo": "Quatro frentes, um atendimento só",
+    "catsSub": "Do look completo ao subwoofer instalado. Se não estiver no catálogo, a gente procura pra você.",
+    "somTitulo": "Montagem de som automotivo",
+    "somTexto": "Cada carro é um projeto. A gente conversa sobre o que você quer ouvir, dimensiona os componentes, monta e instala com acabamento — sem gambiarra e sem fio aparente.",
+    "catalogoTitulo": "Uma amostra do que tem na loja",
+    "catalogoSub": "O estoque gira rápido. Chame no WhatsApp para confirmar tamanho, cor e disponibilidade.",
+    "sobreCitacao": "Trazer coisa boa de fora e entregar um som que arrepia — é isso que a Ohara faz.",
+    "sobreP1": "A Ohara Imports nasceu do gosto por produto bom: roupa original, eletrônico que funciona, acessório que dura. Com o tempo, o som automotivo virou a especialidade da casa — o tipo de trabalho que exige projeto, paciência e acabamento.",
+    "sobreP2": "Atendimento próximo, sem intermediário: quem responde no WhatsApp é quem separa o produto e monta o som.",
+    "rodapeFrase": "Importados selecionados e montagem de som automotivo sob medida."
+  },
+  "categorias": [
+    {
+      "nome": "Moda",
+      "titulo": "Moda importada",
+      "descricao": "Roupas e peças originais, numeração conferida antes de enviar.",
+      "icone": "roupa",
+      "destaque": false
+    },
+    {
+      "nome": "Eletrônicos",
+      "titulo": "Eletrônicos e gadgets",
+      "descricao": "Fones, smartwatches e acessórios de tecnologia do dia a dia.",
+      "icone": "eletronico",
+      "destaque": false
+    },
+    {
+      "nome": "Acessórios",
+      "titulo": "Acessórios",
+      "descricao": "Relógios, óculos e detalhes que fecham o visual.",
+      "icone": "acessorio",
+      "destaque": false
+    },
+    {
+      "nome": "Som Automotivo",
+      "titulo": "Som automotivo",
+      "descricao": "Projeto, montagem e instalação com acabamento no seu carro.",
+      "icone": "som",
+      "destaque": true
+    }
+  ],
+  "somItens": [
+    {
+      "rotulo": "Projeto",
+      "texto": "Dimensionamento de módulo, alto-falantes e caixa"
+    },
+    {
+      "rotulo": "Montagem",
+      "texto": "Cabeamento, isolamento e acabamento interno"
+    },
+    {
+      "rotulo": "Orçamento",
+      "texto": "Sob consulta, conforme o carro e o objetivo"
+    }
+  ],
+  "produtos": [
+    {
+      "nome": "Camiseta importada",
+      "categoria": "Moda"
+    },
+    {
+      "nome": "Conjunto masculino",
+      "categoria": "Moda"
+    },
+    {
+      "nome": "Tênis importado",
+      "categoria": "Moda"
+    },
+    {
+      "nome": "Fone bluetooth",
+      "categoria": "Eletrônicos"
+    },
+    {
+      "nome": "Smartwatch",
+      "categoria": "Eletrônicos"
+    },
+    {
+      "nome": "Relógio masculino",
+      "categoria": "Acessórios"
+    },
+    {
+      "nome": "Óculos de sol",
+      "categoria": "Acessórios"
+    },
+    {
+      "nome": "Módulo amplificador",
+      "categoria": "Som Automotivo"
+    },
+    {
+      "nome": "Alto-falante 6x9",
+      "categoria": "Som Automotivo"
+    },
+    {
+      "nome": "Subwoofer com caixa",
+      "categoria": "Som Automotivo"
+    },
+    {
+      "nome": "Kit de instalação",
+      "categoria": "Som Automotivo"
+    },
+    {
+      "nome": "Boné importado",
+      "categoria": "Moda"
+    }
+  ],
+  "depoimentos": [
+    {
+      "texto": "Comprei duas peças e chegou tudo certinho, do jeito que combinamos.",
+      "quem": "Cliente · Aracaju"
+    },
+    {
+      "texto": "Montou o som do meu carro e ficou melhor do que eu esperava. Acabamento impecável.",
+      "quem": "Cliente · Socorro"
+    },
+    {
+      "texto": "Atendimento rápido no WhatsApp e preço justo. Já virei cliente fixo.",
+      "quem": "Cliente · Sergipe"
+    }
+  ],
+  "instagramPosts": []
+}
