@@ -585,7 +585,14 @@ $("#salvar").onclick = async ()=>{
       headers:{"content-type":"application/json","x-senha":SENHA},
       body: JSON.stringify(D)
     });
-    if(r.ok){ toast("Pronto! O site já está atualizado."); return; }
+    if(r.ok){
+      const j = await r.json().catch(()=>({}));
+      // confere se o site consegue ler de volta o que acabou de ser salvo
+      const v = await fetch("/api/dados?debug=1&t="+Date.now()).then(x=>x.ok?x.json():null).catch(()=>null);
+      if(v && v.gravado) toast("Pronto! Site atualizado (" + (j.tamanhoKB||v.tamanhoKB) + " KB).");
+      else toast("Salvou, mas o site não conseguiu reler. Avise quem cuida do site.");
+      return;
+    }
     baixar();
     if(r.status === 404) toast("Baixei o arquivo. O site ainda não tem a parte que salva sozinho.");
     else if(r.status === 401) toast("Baixei o arquivo. A senha do painel não confere com a do site.");

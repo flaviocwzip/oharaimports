@@ -789,11 +789,18 @@ async function iniciar() {
   let dados = window.OHARA_DADOS || null;
   // 1º tenta a API (conteúdo salvo pelo painel), depois o arquivo dados.json
   if (!dados) {
-    for (const fonte of ["/api/dados", "dados.json"]) {
+    const t = Date.now();
+    for (const fonte of [`/api/dados?t=${t}`, `dados.json?t=${t}`]) {
       try {
         const r = await fetch(fonte, { cache: "no-store" });
-        if (r.ok) { dados = await r.json(); break; }
-      } catch (e) { /* segue para a próxima fonte */ }
+        if (r.ok) {
+          dados = await r.json();
+          console.info("[Ohara] conteúdo carregado de:", fonte.split("?")[0],
+                       "| atualizado em:", dados.__atualizadoEm || "(arquivo estático)");
+          break;
+        }
+        console.warn("[Ohara]", fonte.split("?")[0], "respondeu", r.status);
+      } catch (e) { console.warn("[Ohara] falha em", fonte.split("?")[0], e.message); }
     }
   }
   if (dados) D = mesclar(PADRAO, dados);

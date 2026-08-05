@@ -19,13 +19,18 @@ export default async (req) => {
   // modo teste: confere tudo mas não grava
   if (dados.__teste === true) return Response.json({ ok: true, teste: true });
 
+  dados.__atualizadoEm = new Date().toISOString();
   try {
     const store = getStore("ohara");
     await store.setJSON("dados", dados);
+    // lê de volta para confirmar que gravou de verdade
+    const conf = await store.get("dados", { type: "json", consistency: "strong" });
+    if (!conf) return new Response("Gravou mas não consegui reler", { status: 500 });
+    return Response.json({ ok: true, salvoEm: dados.__atualizadoEm,
+                           tamanhoKB: Math.round(JSON.stringify(conf).length / 1024) });
   } catch (e) {
     return new Response("Falha ao gravar: " + e.message, { status: 500 });
   }
-  return Response.json({ ok: true, salvoEm: new Date().toISOString() });
 };
 
 export const config = { path: "/api/salvar" };
